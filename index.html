@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HannProjectsFL - Toko MIDI Telolet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #004e92, #000428);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: rgba(0, 30, 60, 0.8);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4fc3f7;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.7);
+            margin-bottom: 10px;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #4fc3f7, 0 0 20px #4fc3f7;
+            }
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #2979ff, 0 0 40px #2979ff;
+            }
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #bbdefb;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 46, 92, 0.6);
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(79, 195, 247, 0.1) 0%, transparent 70%);
+            animation: rotate 15s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #82b1ff;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .product {
+            background: rgba(0, 60, 120, 0.7);
+            border-radius: 12px;
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4fc3f7, #2979ff, #4fc3f7);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+        
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .product h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #4fc3f7;
+        }
+        
+        .product .notes {
+            font-size: 5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #e3f2fd;
+            text-shadow: 0 0 15px rgba(79, 195, 247, 0.7);
+        }
+        
+        .product .description {
+            margin-bottom: 20px;
+            line-height: 1.5;
+            color: #bbdefb;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-btn i {
+            margin-right: 10px;
+        }
+        
+        .contact {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 46, 92, 0.6);
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contact h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #82b1ff;
+        }
+        
+        .contact-info {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            color: #e3f2fd;
+        }
+        
+        .contact-info a {
+            color: #4fc3f7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-info a:hover {
+            color: #82b1ff;
+            text-decoration: underline;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 30, 60, 0.8);
+            margin-top: 40px;
+            color: #bbdefb;
+        }
+        
+        .telolet-animation {
+            font-size: 2rem;
+            text-align: center;
+            margin: 30px 0;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .telolet-text {
+            display: inline-block;
+            animation: telolet 3s infinite;
+            color: #4fc3f7;
+            font-weight: bold;
+        }
+        
+        @keyframes telolet {
+            0%, 20% { transform: translateY(0); }
+            25%, 45% { transform: translateY(-60px); }
+            50%, 70% { transform: translateY(-120px); }
+            75%, 95% { transform: translateY(-60px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .products {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .product {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">HannProjectsFL</div>
+        <div class="tagline">Toko MIDI Telolet Terlengkap dan Terpercaya</div>
+    </header>
+    
+    <div class="container">
+        <section class="hero">
+            <h2>Selamat Datang di Toko MIDI Teloet</h2>
+            <p>Kami menyediakan MIDI Telolet dengan kualitas terbaik untuk melengkapi kendaraan Anda. Tersedia berbagai pilihan not sesuai kebutuhan.</p>
+            <div class="telolet-animation">
+                <div class="telolet-text">TELOLET!<br>12 NOT!<br>18 NOT!<br>24 NOT!</div>
+            </div>
+        </section>
+        
+        <section class="products">
+            <div class="product pulse">
+                <h3>MIDI Telolet 12 Not</h3>
+                <div class="notes">12</div>
+                <p class="description">MIDI Telolet dengan 12 not pilihan. Suara nyaring dan jernih, cocok untuk bus dan truk.</p>
+                <a href="https://wa.me/6289530190678?text=Saya%20tertarik%20dengan%20MIDI%20Telolet%2012%20not" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                </a>
+            </div>
+            
+            <div class="product pulse" style="animation-delay: 0.5s;">
+                <h3>MIDI Telolet 18 Not</h3>
+                <div class="notes">18</div>
+                <p class="description">MIDI Telolet dengan 18 not yang lebih variatif. Suara lebih panjang dan menarik.</p>
+                <a href="https://wa.me/6289530190678?text=Saya%20tertarik%20dengan%20MIDI%20Telolet%2018%20not" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                </a>
+            </div>
+            
+            <div class="product pulse" style="animation-delay: 1s;">
+                <h3>MIDI Telolet 24 Not</h3>
+                <div class="notes">24</div>
+                <p class="description">MIDI Telolet premium dengan 24 not terlengkap. Suara terbaik dan paling banyak variasi.</p>
+                <a href="https://wa.me/6289530190678?text=Saya%20tertarik%20dengan%20MIDI%20Telolet%2024%20not" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                </a>
+            </div>
+        </section>
+        
+        <section class="contact">
+            <h2>Hubungi Kami</h2>
+            <p>Untuk informasi harga dan pemesanan, silahkan hubungi kami melalui WhatsApp</p>
+            <div class="contact-info">
+                <a href="https://wa.me/6289530190678">
+                    <i class="fab fa-whatsapp"></i> 0895-3019-0678
+                </a>
+            </div>
+            <p>Atau klik tombol WhatsApp di bawah produk yang Anda minati</p>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 HannProjectsFL - Toko MIDI Telolet. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Animasi tambahan untuk elemen
+        document.addEventListener('DOMContentLoaded', function() {
+            const products = document.querySelectorAll('.product');
+            
+            products.forEach((product, index) => {
+                product.style.animationDelay = `${index * 0.3}s`;
+            });
+            
+            // Efek suara telolet (opsional)
+            const teloletText = document.querySelector('.telolet-text');
+            let soundPlayed = false;
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !soundPlayed) {
+                        // Di sini bisa ditambahkan efek suara telolet jika diperlukan
+                        soundPlayed = true;
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(teloletText);
+        });
+    </script>
+</body>
+  </html>
